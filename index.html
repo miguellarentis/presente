@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(135deg,#ff9dbb,#ff7aa8,#ff9dbb);
+    background-size:400% 400%;
+    animation:bgmove 15s infinite alternate;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden;
+}
+@keyframes bgmove{0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+.container{
+    max-width:700px;
+    width:100%;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.25);
+    text-align:center;
+    animation:fade 1s ease;
+}
+@keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+h1{font-size:26px;color:#ff2f75;margin-bottom:20px;}
+#text{font-size:17px;line-height:1.9;color:#333;text-align:left;min-height:150px;}
+#text p{margin-bottom:14px;}
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff2f75;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+.timer{margin-top:18px;font-weight:600;color:#ff2f75;}
+.kitty{
+    width:110px;
+    margin-bottom:15px;
+    animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.envelope{
+    font-size:70px;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.final{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+.final h2{
+    font-size:36px;
+    color:#ff2f75;
+    margin-bottom:30px;
+}
+.photos{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    max-width:420px;
+}
+.polaroid{
+    background:white;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    animation:swing 5s infinite ease-in-out;
+}
+.polaroid img{
+    width:100%;
+    border-radius:5px;
+}
+@keyframes swing{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@media(max-width:600px){
+    .container{padding:28px;}
+    #text{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="start">
+    <div class="envelope" onclick="abrir()">💌</div>
+    <p style="margin-top:10px">Toque no envelope</p>
+</div>
+
+<div class="container" id="main" style="display:none">
+    <!-- Imagem da Hello Kitty agora local -->
+    <img class="kitty" src="Hello-kitty.webp" alt="Hello Kitty">
+    <h1>Feliz Dia da Mulher ❤️</h1>
+    <div id="text"></div>
+    <div class="timer" id="timer"></div>
+    <button id="nextBtn" onclick="nextText()">Próximo ❤️</button>
+</div>
+
+<div class="final" id="final">
+    <h2>Eu te amo ❤️</h2>
+    <div class="photos">
+        <div class="polaroid"><img src="foto1.jpg"></div>
+        <div class="polaroid"><img src="foto2.jpg"></div>
+        <div class="polaroid"><img src="foto3.jpg"></div>
+        <div class="polaroid"><img src="foto4.jpg"></div>
+    </div>
+</div>
+
+<script>
+function abrir(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("music").play();
+}
+
+const partes=[
+`<p>Oi amor 💙</p>
+<p>Hoje é Dia das Mulheres…<br>
+e eu não queria deixar esse dia passar em branco sem fazer alguma coisa especial pra você.</p>
+<p>Então eu fiz essa pequena surpresa.</p>
+<p>Talvez não seja algo gigantesco,<br>
+mas é algo feito com carinho, pensando em você.</p>`,
+`<p>Eu queria começar dizendo uma coisa que talvez eu não fale tanto quanto deveria:</p>
+<p><b>Você é uma pessoa muito especial pra mim.</b></p>
+<p>De verdade.</p>
+<p>Você não é só minha namorada.</p>
+<p>Você é minha princesa,<br>
+minha chatinha,<br>
+minha companhia,<br>
+e uma das pessoas mais importantes da minha vida.</p>
+<p>A pessoa que consegue mudar completamente o meu dia com uma simples mensagem.</p>`,
+`<p>Eu sou muito grato por todos os momentos que a gente já viveu juntos.</p>
+<p>Pelas conversas que duram horas,<br>
+pelas risadas,<br>
+pelas brincadeiras,<br>
+pelos momentos felizes<br>
+e até pelos momentos difíceis que a gente já passou.</p>
+<p>Porque mesmo quando as coisas não são perfeitas,<br>
+ter você comigo sempre faz tudo valer mais a pena.</p>`,
+`<p>Obrigado por estar ao meu lado.</p>
+<p>Obrigado por me aguentar,<br>
+por aguentar minhas chatices,<br>
+meu jeito às vezes complicado<br>
+e mesmo assim continuar aqui comigo.</p>
+<p>Nem sempre eu sou a pessoa mais fácil do mundo,<br>
+mas você continua ficando.</p>
+<p>E isso significa muito pra mim.</p>`,
+`<p>Você é uma mulher incrível.</p>
+<p>Muito linda.<br>
+Muito gostosa.<br>
+Muito especial.</p>
+<p>Mas além disso tudo, você tem algo que eu admiro muito:</p>
+<p>Seu jeito.<br>
+Seu jeito de ser,<br>
+seu jeito de pensar,<br>
+seu jeito de cuidar das pessoas.</p>
+<p>Tudo isso faz você ser única.</p>`,
+`<p>Eu também quero que você nunca esqueça uma coisa:</p>
+<p><b>Você é capaz de conquistar qualquer coisa que quiser na sua vida.</b></p>
+<p>Se você realmente quiser algo<br>
+e se dedicar de verdade,<br>
+eu tenho certeza que você consegue.</p>
+<p>Porque você é forte,<br>
+inteligente<br>
+e muito mais capaz do que às vezes você mesma imagina.</p>`,
+`<p>E eu quero que você saiba que eu sempre vou estar do seu lado.</p>
+<p>Torcendo por você.<br>
+Te apoiando.<br>
+Te incentivando.<br>
+E tentando ser alguém que te faz feliz.</p>
+<p>Eu amo você.<br>
+De verdade.</p>
+<p>E sou muito feliz por ter você na minha vida.</p>
+<p><b>Feliz Dia das Mulheres, minha princesa.</b></p>
+<p>Com amor,<br>
+Miguel 💙</p>`
+];
+
+let parteAtual=0;
+
+function nextText(){
+    document.getElementById("text").innerHTML=partes[parteAtual];
+    parteAtual++;
+    if(parteAtual>=partes.length){
+        document.getElementById("nextBtn").innerText="Abrir surpresa ❤️";
+        document.getElementById("nextBtn").onclick=mostrarFinal;
+    }
+}
+
+nextText();
+
+function mostrarFinal(){
+    document.getElementById("main").style.display="none";
+    document.getElementById("final").style.display="flex";
+}
+
+function timer(){
+    let start=new Date("2025-02-19T00:00:00");
+    let now=new Date();
+    let diff=now-start;
+    let days=Math.floor(diff/(1000*60*60*24));
+    let hours=Math.floor(diff/(1000*60*60)%24);
+    document.getElementById("timer").innerText=
+    "Estamos juntos há "+days+" dias e "+hours+" horas ❤️";
+}
+
+setInterval(timer,1000);
+timer();
+</script>
+
+</body>
+</html>
